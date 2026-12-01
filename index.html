@@ -5,33 +5,17 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
 <style>
 /* VOICE: tender, formal, quiet — a family keepsake
-   IDEA: the lacquered ancestral altar board (bàn thờ, hoành phi) in red and gold
-   PICTURE: an altar with incense and candles beside the next giỗ countdown
+   IDEA: a vast dawn landscape where one ancient family tree stands over the river
+   PICTURE: full-bleed sky, mountains, river and the great tree behind the next giỗ
    COLOUR and TYPE: lacquer red, old gold, rice paper; Noto Serif + Be Vietnam Pro
    LAYOUT: next giỗ first, then upcoming list, then generations as rows of portraits */
-:root{color-scheme:light dark;--bg:light-dark(#f6efe2,#120a08);--card:light-dark(#fffaf1,#1d110d);--ink:light-dark(#2a1710,#f1e4cf);--mute:light-dark(#7a6252,#b9a68e);--red:light-dark(#8a1c14,#b8372a);--lac:#6d140e;--gold:light-dark(#a87a22,#d6ac55);--line:light-dark(#e3d4ba,#3a2620)}
+:root{color-scheme:light dark;--bg:light-dark(#f7f3ea,#0d0b18);--card:light-dark(#fffdf8,#17142a);--ink:light-dark(#1d1830,#efe9ff);--mute:light-dark(#7a6252,#b9a68e);--red:light-dark(#3a2a6b,#c9a2ff);--lac:#2b2150;--gold:light-dark(#a87a22,#d6ac55);--line:light-dark(#e6dcc8,#2d2846)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 h1,h2,.serif{font-family:"Noto Serif",Georgia,serif}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1100px;margin:0 auto}
-.hero{background:var(--lac);color:#f6e7c8;background-image:radial-gradient(circle at 75% 30%,#8f2418 0,#6d140e 55%,#4a0c08 100%)}
-.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:0 0 4px;text-wrap:balance;color:#f3d48c}
-.today{color:#e8cfa3;font-size:15px;margin:0}
-.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;margin-top:22px}
-.next{background:rgb(0 0 0/.22);border:1px solid #c79a4a66;border-radius:16px;padding:20px}
-.next .lbl{font-size:14px;color:#e8cfa3;margin:0}
-.next .who{font-family:"Noto Serif",serif;font-size:clamp(24px,4.4vw,34px);line-height:1.15;margin:6px 0 2px;color:#fff3dc}
-.next .rel{color:#e8cfa3;margin:0 0 12px}
-.cd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.cd b{font-family:"Noto Serif",serif;font-size:clamp(48px,10vw,72px);line-height:1;color:#f3d48c}
-.cd span{font-size:17px}
-.dates{margin-top:10px;font-size:15px;color:#f6e7c8}
-.altar{width:100%;max-width:420px;justify-self:center;aspect-ratio:1/0.9}
-.smoke{animation:rise 6s ease-in-out infinite;transform-origin:center bottom}
-@keyframes rise{0%{opacity:.2;transform:translateY(6px)}50%{opacity:.6}100%{opacity:.2;transform:translateY(-8px)}}
-@media(prefers-reduced-motion:reduce){.smoke{animation:none}}
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
 h2{font-size:26px;line-height:1.15;margin:0;color:var(--red)}
 .btn{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--red);color:#fff7e8;cursor:pointer}
@@ -104,33 +88,56 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .info{padding:20px;display:grid;gap:8px}.info .ph{width:110px;height:110px;margin:0 auto}.info h2{text-align:center;font-size:24px}.info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0}.info dt{color:var(--mute);font-size:14px}.info dd{margin:0}.kid{font-size:11px;color:var(--gold)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
 .legend b{font-weight:600;color:var(--ink)}.legend .g{color:#8b8580}
-@media(max-width:700px){.top{grid-template-columns:1fr}.altar{max-width:300px}}
 @media(max-width:420px){.row{grid-template-columns:54px minmax(0,1fr)}.row .left{grid-column:2;text-align:left}}
+.hero{position:relative;overflow:hidden;color:#fff6e2;min-height:clamp(520px,78vh,720px);display:flex;align-items:flex-start;background:#0b1633}
+.hero .sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .glow{animation:breathe 9s ease-in-out infinite;transform-origin:600px 500px}
+@keyframes breathe{50%{opacity:.75;transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.hero .glow{animation:none}}
+.hin{position:relative;width:100%;max-width:1100px;margin:0 auto;padding:clamp(28px,6vw,64px) max(5vw,16px) 0;text-align:center}
+.eyebrow{margin:0 0 6px;font-family:"Noto Serif",serif;font-size:16px;color:#f3d48c;letter-spacing:.04em}
+.hero h1{font-size:clamp(34px,7vw,60px);line-height:1.05;margin:0 0 8px;text-wrap:balance;color:#fff3d6;text-shadow:0 2px 24px rgb(0 0 0/.45)}
+.today{color:#f0dcc0;font-size:15px;margin:0 0 18px}
+.next{display:inline-block;text-align:center;background:rgb(11 10 30/.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid #f3d48c55;border-radius:18px;padding:16px 26px;max-width:min(460px,100%)}
+.next .lbl{font-size:14px;color:#f3d48c;margin:0}
+.next .who{font-family:"Noto Serif",serif;font-size:clamp(22px,4.4vw,30px);line-height:1.2;margin:4px 0 2px;color:#fff6e2}
+.next .rel{color:#f0dcc0;margin:0 0 8px;font-size:15px}
+.cd{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap}
+.cd b{font-family:"Noto Serif",serif;font-size:clamp(44px,9vw,64px);line-height:1;color:#ffd98a}
+.cd span{font-size:16px}
+.dates{margin:8px 0 0;font-size:15px;color:#fff1d6}
 </style></head><body>
-<header class="band hero"><div class="wrap">
-<h1 id="title">Gia Phả Gia Đình Hoan</h1>
-<p class="today" id="today"></p>
-<div class="top">
- <div class="next" id="next"><p class="lbl">Ngày giỗ sắp tới</p><p class="who">Chưa có ai trong gia phả</p><p class="rel">Bấm "Thêm người" bên dưới để bắt đầu ghi ngày giỗ ông bà tổ tiên.</p></div>
- <svg class="altar" viewBox="0 0 400 360" role="img" aria-label="Bàn thờ gia tiên">
-  <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e9c46a"/><stop offset="1" stop-color="#a87a22"/></linearGradient>
-  <radialGradient id="fl"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient></defs>
-  <rect x="60" y="22" width="280" height="64" rx="8" fill="#4a0c08" stroke="url(#g)" stroke-width="4"/>
-  <text x="200" y="66" text-anchor="middle" font-family="Noto Serif,serif" font-size="26" fill="#f3d48c">Uống nước nhớ nguồn</text>
-  <rect x="150" y="104" width="100" height="120" rx="6" fill="#3a0906" stroke="url(#g)" stroke-width="3"/>
-  <circle cx="200" cy="152" r="30" fill="#5a120c" stroke="#d6ac55" stroke-width="2"/>
-  <path d="M200 132l6 14 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2z" fill="#d6ac55" opacity=".8"/>
-  <g class="smoke" fill="none" stroke="#f6e7c8" stroke-width="2" opacity=".5"><path d="M190 228c-8-14 8-22 0-36s8-24 2-34"/><path d="M200 228c-6-16 10-22 2-38s6-22 0-32"/><path d="M210 228c-8-12 8-20 2-34s8-22 2-30"/></g>
-  <rect x="40" y="236" width="320" height="26" rx="6" fill="url(#g)"/>
-  <rect x="60" y="262" width="280" height="70" fill="#4a0c08"/>
-  <rect x="70" y="272" width="260" height="50" rx="4" fill="none" stroke="#d6ac55" stroke-width="2" opacity=".6"/>
-  <path d="M170 236c0-14 60-14 60 0z" fill="#d6ac55"/><rect x="186" y="214" width="28" height="22" rx="3" fill="#b58a30"/>
-  <g fill="#c8331f"><rect x="80" y="180" width="18" height="56" rx="3"/><rect x="302" y="180" width="18" height="56" rx="3"/></g>
-  <circle cx="89" cy="168" r="16" fill="url(#fl)"/><circle cx="311" cy="168" r="16" fill="url(#fl)"/>
-  <path d="M89 160c5 8 4 16 0 18-4-2-5-10 0-18zM311 160c5 8 4 16 0 18-4-2-5-10 0-18z" fill="#ffd36b"/>
-  <g fill="#e0a92b"><circle cx="130" cy="226" r="9"/><circle cx="142" cy="222" r="9"/><circle cx="136" cy="214" r="8"/><circle cx="270" cy="226" r="9"/><circle cx="258" cy="222" r="9"/><circle cx="264" cy="214" r="8"/></g>
+<header class="hero">
+ <svg class="sky" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1633"/><stop offset=".45" stop-color="#3b2a5a"/><stop offset=".72" stop-color="#c0644a"/><stop offset=".86" stop-color="#f2b25c"/><stop offset="1" stop-color="#ffd98a"/></linearGradient>
+   <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4cf"/><stop offset=".35" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+   <linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a1"/><stop offset="1" stop-color="#c98a4d"/></linearGradient>
+  </defs>
+  <rect width="1200" height="640" fill="url(#sk)"/>
+  <g fill="#fff" opacity=".7"><circle cx="90" cy="60" r="1.4"/><circle cx="220" cy="120" r="1"/><circle cx="330" cy="40" r="1.6"/><circle cx="470" cy="95" r="1"/><circle cx="610" cy="30" r="1.3"/><circle cx="760" cy="80" r="1"/><circle cx="880" cy="35" r="1.5"/><circle cx="1010" cy="110" r="1.1"/><circle cx="1130" cy="55" r="1.4"/><circle cx="160" cy="190" r=".9"/><circle cx="1080" cy="200" r=".9"/></g>
+  <circle class="glow" cx="600" cy="500" r="260" fill="url(#sun)"/>
+  <path d="M0 430 L120 360 L230 400 L360 300 L470 380 L560 330 L640 390 L760 290 L880 370 L990 320 L1100 390 L1200 350 V640 H0Z" fill="#5b3d5e" opacity=".55"/>
+  <path d="M0 480 L150 410 L280 455 L420 380 L560 450 L700 400 L840 460 L980 395 L1110 450 L1200 420 V640 H0Z" fill="#3a2747" opacity=".8"/>
+  <path d="M0 535 C200 490 330 520 470 505 C620 488 760 515 900 498 C1030 484 1120 500 1200 492 V640 H0Z" fill="#20172e"/>
+  <path d="M470 640 C520 600 560 580 600 560 C640 580 700 600 760 640Z" fill="url(#riv)" opacity=".75"/>
+  <g fill="#140e22" transform="translate(600 605) scale(.6) translate(-600 -560)">
+   <path d="M586 560 C590 500 584 440 570 400 L630 400 C616 440 610 500 614 560Z"/>
+   <path d="M560 565 C575 548 590 540 600 538 C612 540 628 548 642 566Z"/>
+   <path d="M578 420 C540 380 470 360 420 330 M622 420 C660 380 730 360 780 330 M590 400 C560 350 520 300 500 260 M610 400 C640 350 680 300 700 260 M600 400 V250" stroke="#120c1c" stroke-width="14" fill="none" stroke-linecap="round"/>
+   <g opacity=".96"><ellipse cx="600" cy="250" rx="250" ry="120"/><ellipse cx="420" cy="320" rx="150" ry="80"/><ellipse cx="780" cy="320" rx="150" ry="80"/><ellipse cx="520" cy="200" rx="140" ry="85"/><ellipse cx="690" cy="195" rx="150" ry="88"/><ellipse cx="600" cy="160" rx="130" ry="80"/></g>
+   <g stroke="#120c1c" stroke-width="3" fill="none"><path d="M430 380 V440 M455 370 V420 M745 370 V425 M770 380 V445 M520 360 V400 M680 360 V405"/></g>
+  </g>
+  <g fill="#ffe7a8" opacity=".8"><circle cx="530" cy="430" r="1.8"/><circle cx="670" cy="410" r="1.8"/><circle cx="600" cy="380" r="1.4"/><circle cx="470" cy="470" r="1.4"/><circle cx="730" cy="470" r="1.4"/></g>
  </svg>
-</div></div></header>
+ <div class="hin">
+  <p class="eyebrow">Uống nước nhớ nguồn</p>
+  <h1 id="title">Gia Phả Gia Đình Hoan</h1>
+  <p class="today" id="today"></p>
+  <div class="next" id="next"><p class="lbl">Ngày giỗ sắp tới</p><p class="who">Đang mở gia phả…</p></div>
+ </div>
+</header>
+
 
 <main class="band"><div class="wrap">
  <div class="bar"><h2>Cây gia phả</h2></div>
