@@ -90,14 +90,14 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .legend b{font-weight:600;color:var(--ink)}.legend .g{color:#8b8580}
 @media(max-width:420px){.row{grid-template-columns:54px minmax(0,1fr)}.row .left{grid-column:2;text-align:left}}
 .hero{position:relative;overflow:hidden;color:#fff6e2;min-height:clamp(520px,80vh,760px);display:flex;align-items:flex-start;background:#3a3550}
-@media(max-width:600px){.hero .sky{object-position:30% 70%}}
-.hero .sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 60%}
+@media(max-width:600px){.hero .sky{object-position:42% 70%}}
+.hero .sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgb(12 10 28/.72) 0%,rgb(12 10 28/.40) 38%,rgb(12 10 28/.05) 62%,rgb(12 10 28/.35) 100%)}
 .hin{position:relative;width:100%;max-width:1100px;margin:0 auto;padding:clamp(28px,6vw,64px) max(5vw,16px) 0;text-align:center}
 .eyebrow{margin:0 0 6px;font-family:"Noto Serif",serif;font-size:16px;color:#f3d48c;letter-spacing:.04em;text-shadow:0 1px 8px rgb(0 0 0/.8)}
 .hero h1{font-size:clamp(34px,7vw,60px);line-height:1.05;margin:0 0 8px;text-wrap:balance;color:#fff3d6;text-shadow:0 2px 24px rgb(0 0 0/.45)}
 .today{color:#f6e8d2;font-size:15px;margin:0 0 18px;text-shadow:0 1px 8px rgb(0 0 0/.8)}
-.next{display:inline-block;text-align:center;background:rgb(11 10 30/.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid #f3d48c55;border-radius:18px;padding:16px 26px;max-width:min(460px,100%)}
+.next[hidden]{display:none}.next{display:inline-block;text-align:center;background:rgb(11 10 30/.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid #f3d48c55;border-radius:18px;padding:16px 26px;max-width:min(460px,100%)}
 .next .lbl{font-size:14px;color:#f3d48c;margin:0}
 .next .who{font-family:"Noto Serif",serif;font-size:clamp(22px,4.4vw,30px);line-height:1.2;margin:4px 0 2px;color:#fff6e2}
 .next .rel{color:#f0dcc0;margin:0 0 8px;font-size:15px}
@@ -112,7 +112,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
   <p class="eyebrow">Uống nước nhớ nguồn</p>
   <h1 id="title">Gia Phả Gia Đình Hoan</h1>
   <p class="today" id="today"></p>
-  <div class="next" id="next"><p class="lbl">Ngày giỗ sắp tới</p><p class="who">Đang mở gia phả…</p></div>
+  <div class="next" id="next" hidden><p class="lbl">Ngày giỗ sắp tới</p><p class="who">Đang mở gia phả…</p></div>
  </div>
 </header>
 
@@ -174,8 +174,8 @@ function renderTree(){
  $('tree').innerHTML=html?`<ul>${html}</ul>`:`<div class="empty">Chưa có ai.</div>`}
 function render(){renderTree();
  const list=people.filter(p=>p.dead&&p.ld&&p.lm).map(p=>({...p,next:nextGio(p)})).sort((a,b)=>a.next-b.next);
- if(list.length){const n=list[0],k=days(n.next);
-  $('next').innerHTML=`<p class="lbl">Ngày giỗ sắp tới</p><p class="who">${esc(n.name)}</p><p class="rel">${esc(n.rel||'')}${n.rel?' · ':''}${n.side==='ngoai'?'Bên ngoại':'Bên nội'}</p><div class="cd">${k===0?'<b>Hôm nay</b>':`<span>còn</span><b>${k}</b><span>ngày</span>`}</div><p class="dates">${esc(fmt(n.next))} · ${esc(lunarTxt(n))}</p>`}
+ $('next').hidden=true;if(list.length&&days(list[0].next)<=5){$('next').hidden=false;const n=list[0],k=days(n.next);
+  $('next').innerHTML=`<p class="lbl">${k===0?'Hôm nay là ngày giỗ':'Sắp tới ngày giỗ'}</p><p class="who">${esc(n.name)}</p><p class="rel">${esc(n.rel||'')}${n.rel?' · ':''}${n.side==='ngoai'?'Bên ngoại':'Bên nội'}</p><div class="cd">${k===0?'<b>Hôm nay</b>':`<span>còn</span><b>${k}</b><span>ngày</span>`}</div><p class="dates">${esc(fmt(n.next))} · ${esc(lunarTxt(n))}</p>`}
  $('up').innerHTML=list.map(p=>{const k=days(p.next);return`<button class="row" data-id="${esc(p.id)}"><div class="d"><b>${p.next.getDate()}/${p.next.getMonth()+1}</b><small>${esc(lunarTxt(p))}</small></div><div><div class="n">${esc(p.name)}</div><div class="s">${esc(p.rel||'')}${p.rel?' · ':''}${esc(WD[p.next.getDay()])} ${p.next.getFullYear()}</div></div><div class="left${k<=3?' soon':''}">${k===0?'Hôm nay':'còn '+k+' ngày'}</div></button>`}).join('')}
 const dateTxt=o=>{if(!o)return'';const a=o.cal==='am';const main=[o.d,o.m,o.y].filter(Boolean).join('/');if(!main)return'';const other=a?(o.sd?`${o.sd}/${o.sm}/${o.sy} dương`:''):(o.ld?`${o.ld}/${o.lm}/${o.ly} âm`:'');return main+(a?' âm':' dương')+(other?` (${other})`:'')};
 function show(p){const rows=[['Quan hệ',p.rel],['Bên',p.side==='ngoai'?'Bên ngoại':'Bên nội'],['Ngày sinh',dateTxt(p.birth)||yb(p)],['Ngày mất',p.dead?(dateTxt(p.death)||yd(p)||'Đã mất'):''],['Ngày giỗ',p.dead&&p.ld?lunarTxt(p)+' · '+fmt(nextGio(p)):''],['Vợ / chồng',sps(p).map(i=>byId[i].name).join(', ')],['Cha / mẹ',p.parent&&byId[p.parent]?byId[p.parent].name:''],['Ghi chú',p.note]].filter(r=>r[1]);
