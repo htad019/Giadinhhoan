@@ -5,8 +5,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
 <style>
 /* VOICE: tender, formal, quiet — a family keepsake
-   IDEA: a vast dawn landscape where one ancient family tree stands over the river
-   PICTURE: full-bleed sky, mountains, river and the great tree behind the next giỗ
+   IDEA: an ancient Bodhi tree over a sea of clouds at dawn — roots of the family, Buddhist calm
+   PICTURE: full-bleed photo-real background (bg.jpg) behind the title and next giỗ
    COLOUR and TYPE: lacquer red, old gold, rice paper; Noto Serif + Be Vietnam Pro
    LAYOUT: next giỗ first, then upcoming list, then generations as rows of portraits */
 :root{color-scheme:light dark;--bg:light-dark(#f7f3ea,#0d0b18);--card:light-dark(#fffdf8,#17142a);--ink:light-dark(#1d1830,#efe9ff);--mute:light-dark(#7a6252,#b9a68e);--red:light-dark(#3a2a6b,#c9a2ff);--lac:#2b2150;--gold:light-dark(#a87a22,#d6ac55);--line:light-dark(#e6dcc8,#2d2846)}
@@ -89,15 +89,14 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
 .legend b{font-weight:600;color:var(--ink)}.legend .g{color:#8b8580}
 @media(max-width:420px){.row{grid-template-columns:54px minmax(0,1fr)}.row .left{grid-column:2;text-align:left}}
-.hero{position:relative;overflow:hidden;color:#fff6e2;min-height:clamp(520px,78vh,720px);display:flex;align-items:flex-start;background:#0b1633}
-.hero .sky{position:absolute;inset:0;width:100%;height:100%}
-.hero .glow{animation:breathe 9s ease-in-out infinite;transform-origin:600px 500px}
-@keyframes breathe{50%{opacity:.75;transform:scale(1.06)}}
-@media(prefers-reduced-motion:reduce){.hero .glow{animation:none}}
+.hero{position:relative;overflow:hidden;color:#fff6e2;min-height:clamp(520px,80vh,760px);display:flex;align-items:flex-start;background:#3a3550}
+@media(max-width:600px){.hero .sky{object-position:30% 70%}}
+.hero .sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 60%}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgb(12 10 28/.72) 0%,rgb(12 10 28/.40) 38%,rgb(12 10 28/.05) 62%,rgb(12 10 28/.35) 100%)}
 .hin{position:relative;width:100%;max-width:1100px;margin:0 auto;padding:clamp(28px,6vw,64px) max(5vw,16px) 0;text-align:center}
-.eyebrow{margin:0 0 6px;font-family:"Noto Serif",serif;font-size:16px;color:#f3d48c;letter-spacing:.04em}
+.eyebrow{margin:0 0 6px;font-family:"Noto Serif",serif;font-size:16px;color:#f3d48c;letter-spacing:.04em;text-shadow:0 1px 8px rgb(0 0 0/.8)}
 .hero h1{font-size:clamp(34px,7vw,60px);line-height:1.05;margin:0 0 8px;text-wrap:balance;color:#fff3d6;text-shadow:0 2px 24px rgb(0 0 0/.45)}
-.today{color:#f0dcc0;font-size:15px;margin:0 0 18px}
+.today{color:#f6e8d2;font-size:15px;margin:0 0 18px;text-shadow:0 1px 8px rgb(0 0 0/.8)}
 .next{display:inline-block;text-align:center;background:rgb(11 10 30/.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid #f3d48c55;border-radius:18px;padding:16px 26px;max-width:min(460px,100%)}
 .next .lbl{font-size:14px;color:#f3d48c;margin:0}
 .next .who{font-family:"Noto Serif",serif;font-size:clamp(22px,4.4vw,30px);line-height:1.2;margin:4px 0 2px;color:#fff6e2}
@@ -108,28 +107,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .dates{margin:8px 0 0;font-size:15px;color:#fff1d6}
 </style></head><body>
 <header class="hero">
- <svg class="sky" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs>
-   <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1633"/><stop offset=".45" stop-color="#3b2a5a"/><stop offset=".72" stop-color="#c0644a"/><stop offset=".86" stop-color="#f2b25c"/><stop offset="1" stop-color="#ffd98a"/></linearGradient>
-   <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4cf"/><stop offset=".35" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
-   <linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a1"/><stop offset="1" stop-color="#c98a4d"/></linearGradient>
-  </defs>
-  <rect width="1200" height="640" fill="url(#sk)"/>
-  <g fill="#fff" opacity=".7"><circle cx="90" cy="60" r="1.4"/><circle cx="220" cy="120" r="1"/><circle cx="330" cy="40" r="1.6"/><circle cx="470" cy="95" r="1"/><circle cx="610" cy="30" r="1.3"/><circle cx="760" cy="80" r="1"/><circle cx="880" cy="35" r="1.5"/><circle cx="1010" cy="110" r="1.1"/><circle cx="1130" cy="55" r="1.4"/><circle cx="160" cy="190" r=".9"/><circle cx="1080" cy="200" r=".9"/></g>
-  <circle class="glow" cx="600" cy="500" r="260" fill="url(#sun)"/>
-  <path d="M0 430 L120 360 L230 400 L360 300 L470 380 L560 330 L640 390 L760 290 L880 370 L990 320 L1100 390 L1200 350 V640 H0Z" fill="#5b3d5e" opacity=".55"/>
-  <path d="M0 480 L150 410 L280 455 L420 380 L560 450 L700 400 L840 460 L980 395 L1110 450 L1200 420 V640 H0Z" fill="#3a2747" opacity=".8"/>
-  <path d="M0 535 C200 490 330 520 470 505 C620 488 760 515 900 498 C1030 484 1120 500 1200 492 V640 H0Z" fill="#20172e"/>
-  <path d="M470 640 C520 600 560 580 600 560 C640 580 700 600 760 640Z" fill="url(#riv)" opacity=".75"/>
-  <g fill="#140e22" transform="translate(600 605) scale(.6) translate(-600 -560)">
-   <path d="M586 560 C590 500 584 440 570 400 L630 400 C616 440 610 500 614 560Z"/>
-   <path d="M560 565 C575 548 590 540 600 538 C612 540 628 548 642 566Z"/>
-   <path d="M578 420 C540 380 470 360 420 330 M622 420 C660 380 730 360 780 330 M590 400 C560 350 520 300 500 260 M610 400 C640 350 680 300 700 260 M600 400 V250" stroke="#120c1c" stroke-width="14" fill="none" stroke-linecap="round"/>
-   <g opacity=".96"><ellipse cx="600" cy="250" rx="250" ry="120"/><ellipse cx="420" cy="320" rx="150" ry="80"/><ellipse cx="780" cy="320" rx="150" ry="80"/><ellipse cx="520" cy="200" rx="140" ry="85"/><ellipse cx="690" cy="195" rx="150" ry="88"/><ellipse cx="600" cy="160" rx="130" ry="80"/></g>
-   <g stroke="#120c1c" stroke-width="3" fill="none"><path d="M430 380 V440 M455 370 V420 M745 370 V425 M770 380 V445 M520 360 V400 M680 360 V405"/></g>
-  </g>
-  <g fill="#ffe7a8" opacity=".8"><circle cx="530" cy="430" r="1.8"/><circle cx="670" cy="410" r="1.8"/><circle cx="600" cy="380" r="1.4"/><circle cx="470" cy="470" r="1.4"/><circle cx="730" cy="470" r="1.4"/></g>
- </svg>
+ <img class="sky" src="bg.jpg" alt="" fetchpriority="high"><div class="veil"></div>
  <div class="hin">
   <p class="eyebrow">Uống nước nhớ nguồn</p>
   <h1 id="title">Gia Phả Gia Đình Hoan</h1>
